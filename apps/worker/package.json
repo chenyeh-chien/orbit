@@ -1,0 +1,22 @@
+{
+  "name": "orbit-api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "type-check": "tsc -p tsconfig.json && tsc -p tsconfig.test.json",
+    "test:unit": "vitest run",
+    "test:unit:watch": "vitest",
+    "cf-typegen": "wrangler types"
+  },
+  "dependencies": {
+    "@orbit/schema": "workspace:*"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.13.0",
+    "typescript": "catalog:",
+    "vitest": "catalog:",
+    "wrangler": "^4.176.0"
+  }
+}
