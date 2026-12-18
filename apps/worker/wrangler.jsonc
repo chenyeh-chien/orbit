@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "orbit-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": {
+    "enabled": true,
+  },
+
+  // 每 5 分鐘執行一次 scheduled()
+  "triggers": {
+    "crons": ["*/5 * * * *"],
+  },
+
+  // D1：待建立。建立資料庫後填入 database_id，再取消註解。
+  // "d1_databases": [
+  //   {
+  //     "binding": "DB",
+  //     "database_name": "orbit-db",
+  //     "database_id": "",
+  //   },
+  // ],
+}

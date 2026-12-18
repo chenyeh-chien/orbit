@@ -1,0 +1,10 @@
+{
+  // 繼承 app 設定（路徑別名），改用 Node.js 環境與 jsdom 型別
+  "extends": ["./tsconfig.app.json", "./tsconfig.node.json"],
+  "include": ["src/**/*.test.ts", "env.d.ts"],
+  "exclude": [],
+  "compilerOptions": {
+    "types": ["node", "vitest/jsdom"],
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.vitest.tsbuildinfo"
+  }
+}
