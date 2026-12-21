@@ -1,0 +1,41 @@
+settings.local.json
+
+.env*
+.dev.vars
+
+# Claude Code 個人設定
+.claude/settings.local.json
+
+# 依賴與建置產物
+node_modules
+dist
+dist-ssr
+*.tsbuildinfo
+.eslintcache
+
+# Cloudflare Wrangler 本機狀態
+.wrangler
+
+# Vercel CLI 連結資訊
+.vercel
+
+# Vite 快取
+.vite
+
+# 測試
+coverage
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+__screenshots__/
+
+# Logs
+*.log
+
+# 編輯器與系統
+.DS_Store
+.idea
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json

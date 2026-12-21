@@ -1,0 +1,31 @@
+{
+  "name": "orbit",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.32.1",
+  "engines": {
+    "node": "^22.18.0 || >=24.12.0"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter \"./apps/*\" dev",
+    "build": "pnpm --recursive build",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "type-check": "pnpm --recursive type-check",
+    "test:unit": "pnpm --recursive test:unit",
+    "test:e2e": "pnpm --recursive test:e2e"
+  },
+  "devDependencies": {
+    "@vitest/eslint-plugin": "^1.6.28",
+    "@vue/eslint-config-typescript": "^14.9.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-playwright": "^2.12.3",
+    "eslint-plugin-vue": "~10.13.0",
+    "jiti": "^2.7.0",
+    "prettier": "3.10.2",
+    "typescript": "catalog:"
+  }
+}

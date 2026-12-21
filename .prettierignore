@@ -1,0 +1,13 @@
+pnpm-lock.yaml
+**/dist/
+**/coverage/
+**/playwright-report/
+**/test-results/
+**/.wrangler/
+apps/worker/worker-configuration.d.ts
+
+# 由人工維護的文件與 AI 設定，不讓格式化工具改動
+AGENTS.md
+CLAUDE.md
+.claude/
+docs/
