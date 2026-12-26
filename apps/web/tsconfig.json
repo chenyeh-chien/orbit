@@ -5,5 +5,11 @@
     { "path": "./tsconfig.app.json" },
     { "path": "./tsconfig.vitest.json" },
     { "path": "./e2e/tsconfig.json" }
-  ]
+  ],
+  "compilerOptions": {
+    // shadcn-vue CLI 只讀這個檔案的別名，實際生效的設定在 tsconfig.app.json
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  }
 }

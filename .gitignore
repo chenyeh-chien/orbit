@@ -1,10 +1,13 @@
 settings.local.json
 
 .env*
-.dev.vars
+.dev.vars*
+!.env.example
+!.dev.vars.example
 
 # Claude Code 個人設定
 .claude/settings.local.json
+CLAUDE.local.md
 
 # 依賴與建置產物
 node_modules

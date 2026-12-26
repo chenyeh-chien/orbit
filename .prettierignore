@@ -5,6 +5,7 @@ pnpm-lock.yaml
 **/test-results/
 **/.wrangler/
 apps/worker/worker-configuration.d.ts
+apps/web/public/mockServiceWorker.js
 
 # 由人工維護的文件與 AI 設定，不讓格式化工具改動
 AGENTS.md

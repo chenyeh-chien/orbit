@@ -5,6 +5,21 @@
     <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Orbit</title>
+    <script>
+      // 在畫面出現前先套用主題，避免暗色模式重新整理時閃一下白色。key 要和 ThemeToggle.vue 一致
+      ;(() => {
+        let theme = null
+        try {
+          theme = localStorage.getItem('orbit-theme')
+        } catch {
+          // 瀏覽器禁止存取 localStorage 時，跟隨系統設定
+        }
+        const isDark =
+          theme === 'dark' ||
+          (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.classList.toggle('dark', isDark)
+      })()
+    </script>
   </head>
   <body>
     <div id="app"></div>

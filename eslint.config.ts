@@ -19,6 +19,7 @@ export default defineConfigWithVueTs(
     '**/test-results/**',
     '**/.wrangler/**',
     'apps/worker/worker-configuration.d.ts',
+    'apps/web/public/mockServiceWorker.js',
   ]),
 
   ...pluginVue.configs['flat/essential'],
@@ -34,6 +35,15 @@ export default defineConfigWithVueTs(
         'error',
         { argsIgnorePattern: '^_', varsIgnorePattern: '^_', caughtErrorsIgnorePattern: '^_' },
       ],
+    },
+  },
+
+  {
+    // shadcn-vue 產生的元件沿用官方的單字檔名（Button、Card），才能用 CLI 更新
+    name: 'orbit/shadcn-vue',
+    files: ['apps/web/src/shared/ui/**/*.vue'],
+    rules: {
+      'vue/multi-word-component-names': 'off',
     },
   },
 

@@ -27,4 +27,4 @@ paths:
 
 ## packages/schema
 
-- 目前沒有 `test:unit` 指令，在這裡新增的測試不會執行。schema 有驗證邏輯需要測試時（例如 discriminated union 的邊界），先提出要補上 Vitest 和指令。
+- 環境是 Node.js。測驗證與轉換規則（預設值、字串轉型、不合法的值），不要重複測 Zod 本身的功能。
