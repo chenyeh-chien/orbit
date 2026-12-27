@@ -13,7 +13,7 @@ defineProps<Props>()
 
 <template>
   <Badge :variant="SERVICE_STATUS_VARIANTS[status]">
-    <component :is="SERVICE_STATUS_ICONS[status]" aria-hidden="true" />
+    <component :is="SERVICE_STATUS_ICONS[status]" data-icon="inline-start" aria-hidden="true" />
     {{ SERVICE_STATUS_LABELS[status] }}
   </Badge>
 </template>
