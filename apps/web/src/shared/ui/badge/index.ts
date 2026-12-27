@@ -29,3 +29,5 @@ export const badgeVariants = cva(
   },
 )
 export type BadgeVariants = VariantProps<typeof badgeVariants>
+/** 給狀態對照表用；排除 null 和 undefined，對照表填到空值時才會編譯失敗 */
+export type BadgeVariant = NonNullable<BadgeVariants['variant']>

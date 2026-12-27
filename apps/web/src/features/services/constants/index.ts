@@ -1,4 +1,8 @@
+import type { Component } from 'vue'
 import type { ServiceSort, ServiceStatus, ServiceType, SortOrder } from '@orbit/schema'
+import { CircleCheck, CircleX, TriangleAlert } from '@lucide/vue'
+
+import type { BadgeVariant } from '@/shared/ui/badge'
 
 interface Option<T extends string> {
   value: T
@@ -10,6 +14,18 @@ export const SERVICE_STATUS_LABELS: Record<ServiceStatus, string> = {
   degraded: '變慢',
   up: '正常',
 }
+
+export const SERVICE_STATUS_VARIANTS = {
+  down: 'danger',
+  degraded: 'warning',
+  up: 'success',
+} satisfies Record<ServiceStatus, BadgeVariant>
+
+export const SERVICE_STATUS_ICONS = {
+  down: CircleX,
+  degraded: TriangleAlert,
+  up: CircleCheck,
+} satisfies Record<ServiceStatus, Component>
 
 // 需要處理的排在前面
 export const SERVICE_STATUS_OPTIONS: Option<ServiceStatus>[] = [

@@ -15,6 +15,7 @@
 
 - 三種：正常（`up`）、變慢（`degraded`）、失敗（`down`）。
 - 狀態由後端判定，前端只顯示拿到的資料。
+- 畫面用 `ServiceStatusBadge` 顯示，文字、圖示、顏色都要有：正常是綠色打勾、變慢是黃色三角驚嘆號、失敗是紅色叉。對照表在 `features/services/constants/`。
 
 ## 類型篩選
 
