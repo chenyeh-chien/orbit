@@ -13,7 +13,8 @@ export const badgeVariants = cva(
         destructive:
           'bg-destructive/10 [a]:hover:bg-destructive/20 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 text-destructive dark:bg-destructive/20',
         // 以下三個是專案自己加的，用 shadcn-vue CLI 更新 Badge 時要保留。
-        // danger 不沿用 destructive：它在亮色主題的文字對比不到 WCAG AA 的 4.5:1
+        // 狀態一律用 danger，不要用 destructive（shadcn 內建）：
+        // destructive 在亮色主題的文字對比只有 3.97:1，不到 WCAG AA 的 4.5:1
         success: 'bg-emerald-800/10 text-emerald-800 dark:bg-emerald-300/20 dark:text-emerald-300',
         warning: 'bg-amber-800/10 text-amber-800 dark:bg-amber-300/20 dark:text-amber-300',
         danger: 'bg-red-700/10 text-red-700 dark:bg-red-300/20 dark:text-red-300',
