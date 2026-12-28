@@ -20,7 +20,7 @@ const isAllUp = computed(() => total.value > 0 && props.summary.up === total.val
   <section aria-label="服務狀態摘要" class="rounded-xl border bg-card p-4 text-card-foreground">
     <p v-if="total === 0">目前沒有服務</p>
     <p v-else-if="isAllUp" class="flex items-center gap-2 font-medium">
-      <CircleCheck class="size-5 text-emerald-700 dark:text-emerald-300" aria-hidden="true" />
+      <CircleCheck class="size-5 text-success" aria-hidden="true" />
       所有服務正常
       <span class="font-normal text-muted-foreground"
         >共 {{ total.toLocaleString('zh-TW') }} 個</span

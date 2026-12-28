@@ -29,6 +29,7 @@
 | `apps/web/src/shared/` | 兩個以上功能共用的程式碼 |
 | `apps/web/src/mocks/` | 示範模式的 MSW handler 與 faker 資料 |
 | `apps/web/src/views/` | 路由對應的頁面，只負責組合 features |
+| `apps/web/src/dev/` | 只在開發環境使用的元件預覽頁（`/__preview`），用法見 `docs/features/component-preview.md` |
 | `apps/web/api/` | Vercel serverless function（在伺服器執行，AI 篩選用）；和上面的 `apis/` 不同 |
 | `apps/web/e2e/` | Playwright E2E |
 | `apps/worker/src/features/<功能>/` | Worker（orbit-api）的功能 |
