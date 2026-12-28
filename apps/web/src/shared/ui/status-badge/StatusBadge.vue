@@ -1,28 +1,22 @@
 <script setup lang="ts">
-import { clsx } from 'cn';
-import type { LucideIcon } from '@lucide/vue';
-import type { StatusBadgeVariant } from './index'
+import type { LucideIcon } from '@lucide/vue'
 
-export interface StatusBadgeProps {
-  variant: StatusBadgeVariant;
-  icon: LucideIcon;
-  text: string;
+import { statusBadgeVariants, type StatusBadgeVariant } from '.'
+
+interface Props {
+  variant: StatusBadgeVariant
+  icon: LucideIcon
+  text: string
 }
 
-defineProps<StatusBadgeProps>()
+defineProps<Props>()
 </script>
 
 <template>
-  <div 
-    :class="clsx(
-      `text-${variant} flex gap-1.5 items-center`
-    )">
-    <component
-      class="w-4 h-4"
-      :is="icon"
-    />
+  <div :class="statusBadgeVariants({ variant })">
+    <component :is="icon" class="h-4 w-4 shrink-0" />
     <span class="text-[14px] font-semibold">
       {{ text }}
     </span>
-</div>
+  </div>
 </template>

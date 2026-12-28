@@ -1,47 +1,33 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import { 
-  CircleX, 
-  Clock, 
-  CircleCheck
-} from '@lucide/vue'
-import StatusBadge, {
-  type StatusBadgeProps
-} from '@/shared/ui/status-badge/StatusBadge.vue'
+import type { ServiceStatus } from '@orbit/schema'
+import { CircleCheck, CircleX, Clock, type LucideIcon } from '@lucide/vue'
+
+import { StatusBadge, type StatusBadgeVariant } from '@/shared/ui/status-badge'
+import { SERVICE_STATUS_LABELS } from '../constants'
 
 interface Props {
-  status: 'down' | 'degraded' | 'up'
+  status: ServiceStatus
 }
 
-const { status } = defineProps<Props>()
-const info = computed(() => {
-  let variant = 'success'
-  let icon = CircleCheck
-  let text = '正常'
+interface StatusAppearance {
+  variant: StatusBadgeVariant
+  icon: LucideIcon
+}
 
-  if (status === 'degraded') {
-    variant = 'warning'
-    icon = Clock
-    text = '變慢'
-  }
+defineProps<Props>()
 
-  if (status === 'down') {
-    variant = 'danger'
-    icon = CircleX
-    text = '失敗'
-  }
-
-  return {
-    variant,
-    icon,
-    text
-  } as StatusBadgeProps
-})
+// 用 Record 讓新增狀態卻漏寫外觀時無法通過型別檢查，不會默默顯示成「正常」
+const STATUS_APPEARANCES: Record<ServiceStatus, StatusAppearance> = {
+  down: { variant: 'danger', icon: CircleX },
+  degraded: { variant: 'warning', icon: Clock },
+  up: { variant: 'success', icon: CircleCheck },
+}
 </script>
 
 <template>
-  <StatusBadge 
-    :variant="info.variant"
-    :icon="info.icon"
-    :text="info.text"/>
+  <StatusBadge
+    :variant="STATUS_APPEARANCES[status].variant"
+    :icon="STATUS_APPEARANCES[status].icon"
+    :text="SERVICE_STATUS_LABELS[status]"
+  />
 </template>
