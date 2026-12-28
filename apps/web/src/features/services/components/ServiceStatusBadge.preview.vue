@@ -1,18 +1,11 @@
 <script setup lang="ts">
-import ServiceStatusBadge from './ServiceStatusBadge.vue';
-
+import ServiceStatusBadge from './ServiceStatusBadge.vue'
 </script>
 
 <template>
   <div>
-    <ServiceStatusBadge 
-      status="up"
-    />
-    <ServiceStatusBadge 
-      status="degraded"
-    />
-    <ServiceStatusBadge 
-      status="down"
-    />
+    <ServiceStatusBadge status="up" />
+    <ServiceStatusBadge status="degraded" />
+    <ServiceStatusBadge status="down" />
   </div>
 </template>

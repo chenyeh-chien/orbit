@@ -2,16 +2,15 @@ import { cva, type VariantProps } from 'class-variance-authority'
 
 export { default as StatusBadge } from './StatusBadge.vue'
 
-export const statusBadgeVariants = cva('共用的排版 class', {
+// class 要完整寫出，Tailwind 只掃描原始碼文字，拼接的名稱不會產生樣式
+export const statusBadgeVariants = cva('flex shrink-0 items-center gap-1.5 whitespace-nowrap', {
   variants: {
     variant: {
-      success: '綠色的 class',
-      warning: '黃色的 class',
-      danger: '紅色的 class',
+      success: 'text-success',
+      warning: 'text-warning',
+      danger: 'text-danger',
     },
   },
 })
 
-export type StatusBadgeVariant = NonNullable<
-  VariantProps<typeof statusBadgeVariants>['variant']
->
+export type StatusBadgeVariant = NonNullable<VariantProps<typeof statusBadgeVariants>['variant']>
