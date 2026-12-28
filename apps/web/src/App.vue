@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import { RouterView } from 'vue-router'
+import { RouterView, useRoute } from 'vue-router'
 
 import ThemeToggle from '@/shared/theme/ThemeToggle.vue'
+
+const route = useRoute()
 </script>
 
 <template>
-  <header class="flex justify-end p-2">
+  <header v-if="!route.meta.hideHeader" class="flex justify-end p-2">
     <ThemeToggle />
   </header>
   <RouterView />
