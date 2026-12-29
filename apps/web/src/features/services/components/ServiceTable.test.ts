@@ -55,6 +55,12 @@ describe('ServiceTable', () => {
     ])
   })
 
+  it('只有狀態、最近回應時間、30 天可用率可以點擊排序', () => {
+    const buttons = mountTable().findAll('th button')
+
+    expect(buttons.map((button) => button.text())).toEqual(['狀態', '最近回應時間', '30 天可用率'])
+  })
+
   it.each([
     ['點其他欄位，從升冪開始', { sort: 'status', order: 'desc' }, 'asc'],
     ['再點同一欄，改成降冪', { sort: 'uptime', order: 'asc' }, 'desc'],
