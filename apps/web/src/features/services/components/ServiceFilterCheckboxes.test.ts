@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { h } from 'vue'
 
 import { SERVICE_STATUS_OPTIONS } from '../constants'
 import ServiceFilterCheckboxes from './ServiceFilterCheckboxes.vue'
@@ -42,5 +43,47 @@ describe('ServiceFilterCheckboxes', () => {
     await getCheckbox('失敗').trigger('click')
 
     expect(wrapper.emitted('update:modelValue')).toEqual([[undefined]])
+  })
+
+  it('全部勾選時，送出所有選項的值', async () => {
+    const { wrapper, getCheckbox } = mountStatus(['down', 'up'])
+
+    await getCheckbox('變慢').trigger('click')
+
+    expect(wrapper.emitted('update:modelValue')).toEqual([[['down', 'degraded', 'up']]])
+  })
+
+  it('已選的值不在選項裡時，下次操作就去掉', async () => {
+    const wrapper = mount(ServiceFilterCheckboxes, {
+      props: {
+        legend: '專案',
+        options: [{ value: 'blog', label: 'Blog' }],
+        modelValue: ['deleted-project'],
+      },
+    })
+
+    await wrapper.get('[role="checkbox"]').trigger('click')
+
+    expect(wrapper.emitted('update:modelValue')).toEqual([[['blog']]])
+  })
+
+  it('兩組有相同的值時，勾選框的 id 不重複', () => {
+    const options = [{ value: 'down', label: '選項' }]
+    const wrapper = mount({
+      render: () => [
+        h(ServiceFilterCheckboxes, { legend: '狀態', options }),
+        h(ServiceFilterCheckboxes, { legend: '專案', options }),
+      ],
+    })
+
+    const ids = wrapper.findAll('[role="checkbox"]').map((item) => item.attributes('id'))
+
+    expect(new Set(ids).size).toBe(2)
+  })
+
+  it('標題是整組勾選框的名稱', () => {
+    const { wrapper } = mountStatus(undefined)
+
+    expect(wrapper.get('fieldset > legend').text()).toBe('狀態')
   })
 })

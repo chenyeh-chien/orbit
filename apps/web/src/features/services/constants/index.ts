@@ -1,6 +1,6 @@
 import type { ServiceSort, ServiceStatus, ServiceType, SortOrder } from '@orbit/schema'
 
-interface Option<T extends string> {
+export interface Option<T extends string> {
   value: T
   label: string
 }
