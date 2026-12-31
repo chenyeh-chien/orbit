@@ -4,6 +4,6 @@
     // 提供 cloudflare:test、cloudflare:workers 模組型別
     "types": ["@cloudflare/vitest-plugin/types"]
   },
-  "include": ["worker-configuration.d.ts", "src/**/*.ts"],
+  "include": ["worker-configuration.d.ts", "src/**/*.ts", "test/**/*.ts"],
   "exclude": []
 }
