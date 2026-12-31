@@ -12,6 +12,6 @@ export default {
   },
 
   async scheduled(_controller, _env, _ctx): Promise<void> {
-    // 排程檢查尚未實作（src/features/schedule-check）
+    // 尚未接上 runScheduledChecks（src/features/schedule-check）：還缺 judgeServiceStatus 和 D1 binding
   },
 } satisfies ExportedHandler<Env>

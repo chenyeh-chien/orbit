@@ -130,7 +130,7 @@ SSL 檢查（上線前只在示範模式）：
 
 ## 儲存內容
 
-以下是 D1 資料表的依據，實際的建表語法在實作時另外 review。時間一律存 UTC 毫秒。
+以下是 D1 資料表的依據，建表語法在 `apps/worker/migrations/`。時間一律存 UTC 毫秒。
 
 **`projects`**：`id`、`name`
 
@@ -172,11 +172,13 @@ SSL 檢查（上線前只在示範模式）：
 | [每次執行的對外請求](https://developers.cloudflare.com/workers/platform/limits/) | 50 個，每次轉址也算一個 | 40 個檢查加 1 則通知，共 41 個 |
 | [同時等待回應的連線](https://developers.cloudflare.com/workers/platform/limits/) | 6 個 | 40 個全部逾時約需 70 秒，仍在排程的 15 分鐘上限內 |
 | [每次排程的 CPU 時間](https://developers.cloudflare.com/workers/platform/limits/) | 10 ms，不含等待網路 | 可能不夠，要在部署後實測 |
-| [D1 每天寫入](https://developers.cloudflare.com/d1/platform/pricing/) | 10 萬列，索引和刪除也算 | 40 個服務估計約 69,000 列 |
+| [D1 每天寫入](https://developers.cloudflare.com/d1/platform/pricing/) | 10 萬列，索引和刪除也算 | 40 個服務估計約 46,000 列 |
 | [D1 每天讀取](https://developers.cloudflare.com/d1/platform/pricing/) | 500 萬列 | 需要每日統計 |
 | [D1 單一資料庫](https://developers.cloudflare.com/d1/platform/limits/) | 500 MB | 30 天約 35 萬筆結果，預期足夠 |
 
-- 寫入估算：每次檢查約 6 列（結果 2、日後刪除 2、目前狀態 1、每日統計 1），40 × 288 × 6 = 69,120。「2」包含主鍵的索引。
+- 寫入估算：每次檢查 4 列（結果 1、日後刪除 1、目前狀態 1、每日統計 1，本機 D1 實測），40 × 288 × 4 = 46,080。結果和統計用 `WITHOUT ROWID` 建表，主鍵不另外佔一列。
+- 刪除過期結果時要帶 `check_id` 才能用到主鍵。只用 `checked_at` 會每 5 分鐘掃描整張表（約 35 萬列），當天就用完讀取額度。
+- 一次排程的寫入用 `db.batch()` 合成一個交易，不會只寫入一部分。
 - 超過 40 個服務時，新增 API 要拒絕並說明原因。
 
 ## 這一版不做
