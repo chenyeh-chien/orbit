@@ -8,4 +8,5 @@ export { default as ServiceListSkeleton } from './components/ServiceListSkeleton
 export { default as ServiceStatusBadge } from './components/ServiceStatusBadge.vue'
 export { default as ServiceSummaryBar } from './components/ServiceSummaryBar.vue'
 export { default as ServiceTable } from './components/ServiceTable.vue'
+export { useServiceList } from './composables/useServiceList'
 export type { ServiceFilters, ServiceSorting } from './types'
