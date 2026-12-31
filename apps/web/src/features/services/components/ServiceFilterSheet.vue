@@ -119,6 +119,7 @@ const activeCount = computed(
             @update:model-value="filters = { ...filters, type: $event }"
           />
           <ServiceFilterCheckboxes
+            v-if="projectOptions.length > 0"
             legend="專案"
             :options="projectOptions"
             :model-value="filters.project"
