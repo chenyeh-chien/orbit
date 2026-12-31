@@ -1,4 +1,4 @@
-import type { CheckErrorCode, HttpCheckConfig, ServiceStatus } from '@orbit/schema'
+import type { CheckErrorCode, ServiceStatus } from '@orbit/schema'
 
 /** 送出一次 HTTP 檢查後觀察到的事實，還沒有判定正常或異常 */
 export type HttpObservation =
@@ -23,9 +23,3 @@ export interface CheckOutcome {
   httpStatus: number | null
   responseTimeMs: number | null
 }
-
-/** 規則見 `docs/features/checks.md` 的「單次檢查的結果」 */
-export type JudgeHttpResult = (
-  observation: HttpObservation,
-  config: HttpCheckConfig,
-) => CheckOutcome
