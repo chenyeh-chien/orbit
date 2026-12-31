@@ -8,10 +8,10 @@ enableAutoUnmount(afterEach)
 
 const page = new DOMWrapper(document.body)
 
-function mountSheet(modelValue: ServiceFilters = {}) {
+function mountSheet(modelValue: ServiceFilters = {}, projects = [{ id: 'blog', name: 'Blog' }]) {
   return mount(ServiceFilterSheet, {
     props: {
-      projects: [{ id: 'blog', name: 'Blog' }],
+      projects,
       modelValue,
       sorting: { sort: 'status', order: 'asc' },
     },
@@ -53,5 +53,12 @@ describe('ServiceFilterSheet', () => {
     await getByLabel('排序依據').setValue('uptime')
 
     expect(wrapper.emitted('update:sorting')).toEqual([[{ sort: 'uptime', order: 'asc' }]])
+  })
+
+  it('沒有任何專案時，不顯示專案篩選', async () => {
+    const wrapper = mountSheet({}, [])
+    await wrapper.get('button').trigger('click')
+
+    expect(page.findAll('legend').map((legend) => legend.text())).toEqual(['狀態', '類型'])
   })
 })
